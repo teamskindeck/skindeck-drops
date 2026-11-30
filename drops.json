@@ -1,0 +1,31 @@
+{
+  "drops": [
+    {
+      "id": "neon-scalper",
+      "type": "setup",
+      "name": "Neon scalper",
+      "by": "nas_king",
+      "added": "2026-12-01",
+      "setup": { "scene": "cyberpunk", "glow": 70, "sparks": true },
+      "candles": { "up": "#00f0ff", "down": "#ff2bd6" }
+    },
+    {
+      "id": "golden-dunes",
+      "type": "image",
+      "name": "Golden dunes",
+      "by": "fx_kasun",
+      "added": "2026-12-01",
+      "thumb": "https://raw.githubusercontent.com/teamskindeck/skindeck-drops/main/thumbs/golden-dunes.jpg",
+      "url": "https://raw.githubusercontent.com/teamskindeck/skindeck-drops/main/files/golden-dunes.jpg"
+    },
+    {
+      "id": "comet-night",
+      "type": "video",
+      "name": "Comet night",
+      "by": "chanaa",
+      "added": "2026-12-01",
+      "thumb": "https://raw.githubusercontent.com/teamskindeck/skindeck-drops/main/thumbs/comet-night.jpg",
+      "url": "https://github.com/teamskindeck/skindeck-drops/releases/download/files/comet-night.mp4"
+    }
+  ]
+}
