@@ -1,3 +1,18 @@
 {
-  "drops": []
+  "drops": [
+    {
+      "id": "the-odyssey",
+      "type": "image",
+      "name": "The Odyssey",
+      "by": "chanaa",
+      "added": "2026-12-01",
+      "thumb": "https://raw.githubusercontent.com/teamskindeck/skindeck-drops/main/thumbs/the-odyssey.jpg",
+      "size": 1596860,
+      "url": "https://raw.githubusercontent.com/teamskindeck/skindeck-drops/main/files/the-odyssey.jpg",
+      "candles": {
+        "up": "#3d7d9f",
+        "down": "#e94435"
+      }
+    }
+  ]
 }
