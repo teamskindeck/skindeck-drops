@@ -1,15 +1,6 @@
 {
   "drops": [
     {
-      "id": "golden-dunes",
-      "type": "image",
-      "name": "Golden dunes",
-      "by": "fx_kasun",
-      "added": "2026-12-01",
-      "thumb": "https://raw.githubusercontent.com/teamskindeck/skindeck-drops/main/thumbs/golden-dunes.jpg",
-      "url": "https://raw.githubusercontent.com/teamskindeck/skindeck-drops/main/files/golden-dunes.jpg"
-    },
-    {
       "id": "comet-night",
       "type": "video",
       "name": "Comet night",
