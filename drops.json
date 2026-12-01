@@ -1,6 +1,20 @@
 {
   "drops": [
     {
+      "id": "john-wick-kean",
+      "type": "image",
+      "name": "John wick kean",
+      "by": "𝖠𝖡𝖢",
+      "added": "2026-12-01",
+      "thumb": "https://raw.githubusercontent.com/teamskindeck/skindeck-drops/main/thumbs/john-wick-kean.jpg",
+      "size": 1600163,
+      "url": "https://raw.githubusercontent.com/teamskindeck/skindeck-drops/main/files/john-wick-kean.jpg",
+      "candles": {
+        "up": "#5ae2c0",
+        "down": "#e94435"
+      }
+    },
+    {
       "id": "the-odyssey",
       "type": "image",
       "name": "The Odyssey",
