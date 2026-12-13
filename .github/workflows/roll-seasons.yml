@@ -1,0 +1,65 @@
+# SkinDeck: move yearly season drops to next year's dates, every day.
+# Put this file in the skindeck-drops repo at .github/workflows/roll-seasons.yml
+name: Roll yearly season drops
+on:
+  schedule:
+    - cron: '30 0 * * *'     # every day at 00:30 UTC (06:00 in Sri Lanka)
+  workflow_dispatch: {}      # lets you run it by hand from the Actions tab
+permissions:
+  contents: write
+jobs:
+  roll:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Move finished yearly seasons to next year
+        run: |
+          cat > /tmp/roll.js <<'JS'
+          'use strict';
+          /* Yearly season drops: once a drop's season is over, move it to the same dates next year.
+             It gets a new ID (e.g. xmas-snowy-night-2027) so SkinDeck shows it as new again,
+             with the "New free skin" popup. Its files stay where they are (the links don't change).
+             Used by Drop Maker and by the GitHub Action in the drops repo. */
+          const DAY = /^\d{4}-\d{2}-\d{2}$/;
+          function addYear(s) {
+            if (!DAY.test(s || '')) return s;
+            let [y, m, d] = s.split('-').map(Number); y += 1;
+            if (m === 2 && d === 29) d = 28;
+            return `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+          }
+          const baseOf = (d) => d.base || String(d.id).replace(/-\d{4}$/, '');
+          function rollDoc(doc, today) {
+            const drops = (doc && Array.isArray(doc.drops)) ? doc.drops : [];
+            const ids = new Set(drops.map(d => d && d.id)), moved = [];
+            const out = drops.map(d => {
+              if (!d || d.repeat !== 'yearly' || !DAY.test(d.until || '') || !(today > d.until)) return d;
+              let from = d.from, until = d.until;
+              while (until < today) { from = addYear(from); until = addYear(until); }
+              const base = baseOf(d), year = (DAY.test(from || '') ? from : until).slice(0, 4);
+              let id = `${base}-${year}`.slice(0, 50), k = 2; ids.delete(d.id);
+              while (ids.has(id)) id = `${base}-${year}-${k++}`.slice(0, 50);
+              ids.add(id);
+              moved.push({ name: d.name, from, until, id });
+              const n = Object.assign({}, d, { id, base, until, added: DAY.test(from || '') ? from : today });
+              if (from) n.from = from;
+              return n;
+            });
+            return { doc: Object.assign({}, doc, { drops: out }), moved };
+          }
+          function localToday() { const d = new Date(); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); }
+          const fs = require('fs');
+          const doc = JSON.parse(fs.readFileSync('drops.json', 'utf8'));
+          const today = new Date().toISOString().slice(0, 10);
+          const r = rollDoc(doc, today);
+          if (!r.moved.length) { console.log('Nothing to move.'); process.exit(0); }
+          fs.writeFileSync('drops.json', JSON.stringify(r.doc, null, 2) + '\n');
+          for (const m of r.moved) console.log('Moved', m.name, '->', m.from, 'to', m.until, 'as', m.id);
+          JS
+          node /tmp/roll.js
+      - name: Save drops.json
+        run: |
+          if git diff --quiet; then exit 0; fi
+          git config user.name "skindeck-bot"
+          git config user.email "skindeck-bot@users.noreply.github.com"
+          git commit -am "Move yearly season drops to next year"
+          git push
