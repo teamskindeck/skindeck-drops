@@ -1,6 +1,25 @@
 {
   "drops": [
     {
+      "id": "newyear-champagne-gold",
+      "type": "video",
+      "name": "Champagne gold",
+      "by": "chanaa",
+      "added": "2026-12-13",
+      "thumb": "https://raw.githubusercontent.com/teamskindeck/skindeck-drops/main/thumbs/newyear-champagne-gold.jpg",
+      "size": 5818483,
+      "url": "https://github.com/teamskindeck/skindeck-drops/releases/download/files/newyear-champagne-gold.mp4",
+      "free": true,
+      "from": "2026-12-30",
+      "until": "2027-01-02",
+      "repeat": "yearly",
+      "base": "newyear-champagne-gold",
+      "candles": {
+        "up": "#f5c542",
+        "down": "#b9a3ef"
+      }
+    },
+    {
       "id": "newyear-fireworks",
       "type": "video",
       "name": "New Year fireworks",
