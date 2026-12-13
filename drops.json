@@ -1,6 +1,25 @@
 {
   "drops": [
     {
+      "id": "snowy-christmas-night",
+      "type": "video",
+      "name": "Snowy Christmas night",
+      "by": "chanaa",
+      "added": "2026-12-13",
+      "thumb": "https://raw.githubusercontent.com/teamskindeck/skindeck-drops/main/thumbs/snowy-christmas-night.jpg",
+      "size": 5896992,
+      "url": "https://github.com/teamskindeck/skindeck-drops/releases/download/files/snowy-christmas-night.mp4",
+      "free": true,
+      "from": "2026-12-13",
+      "until": "2026-12-30",
+      "repeat": "yearly",
+      "base": "snowy-christmas-night",
+      "candles": {
+        "up": "#e8f4ff",
+        "down": "#0695cc"
+      }
+    },
+    {
       "id": "the-odyssey",
       "type": "image",
       "name": "The Odyssey",
