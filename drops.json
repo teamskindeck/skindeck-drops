@@ -1,6 +1,25 @@
 {
   "drops": [
     {
+      "id": "newyear-fireworks",
+      "type": "video",
+      "name": "New Year fireworks",
+      "by": "chanaa",
+      "added": "2026-12-13",
+      "thumb": "https://raw.githubusercontent.com/teamskindeck/skindeck-drops/main/thumbs/newyear-fireworks.jpg",
+      "size": 3068821,
+      "url": "https://github.com/teamskindeck/skindeck-drops/releases/download/files/newyear-fireworks.mp4",
+      "free": true,
+      "from": "2026-12-30",
+      "until": "2027-02-02",
+      "repeat": "yearly",
+      "base": "newyear-fireworks",
+      "candles": {
+        "up": "#ffd36b",
+        "down": "#ff5fa8"
+      }
+    },
+    {
       "id": "xmas-fairy-lights",
       "type": "video",
       "name": "Christmas fairy lights",
