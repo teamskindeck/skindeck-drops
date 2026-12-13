@@ -1,6 +1,25 @@
 {
   "drops": [
     {
+      "id": "xmas-fairy-lights",
+      "type": "video",
+      "name": "Christmas fairy lights",
+      "by": "chanaa",
+      "added": "2026-12-13",
+      "thumb": "https://raw.githubusercontent.com/teamskindeck/skindeck-drops/main/thumbs/xmas-fairy-lights.jpg",
+      "size": 1443267,
+      "url": "https://github.com/teamskindeck/skindeck-drops/releases/download/files/xmas-fairy-lights.mp4",
+      "free": true,
+      "from": "2026-12-13",
+      "until": "2026-12-30",
+      "repeat": "yearly",
+      "base": "xmas-fairy-lights",
+      "candles": {
+        "up": "#ffcf5a",
+        "down": "#ff4a4a"
+      }
+    },
+    {
       "id": "snowy-christmas-night",
       "type": "video",
       "name": "Snowy Christmas night",
