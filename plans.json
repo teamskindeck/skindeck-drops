@@ -1,0 +1,27 @@
+{
+  "plans": [
+    {
+      "id": "month",
+      "name": "1 month",
+      "price": "$7.99 / month"
+    },
+    {
+      "id": "quarter",
+      "name": "3 months",
+      "price": "$19.99 / 3 months"
+    },
+    {
+      "id": "year",
+      "name": "1 year",
+      "price": "$59.99 / year"
+    },
+    {
+      "id": "lifetime",
+      "name": "Lifetime",
+      "price": "$99 once",
+      "show": false
+    }
+  ],
+  "best": "year",
+  "popular": "quarter"
+}
